@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Hollow — A Gardener's Year</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">🌱</span>
+      <div>
+        <div id="game-title">VERDANT HOLLOW</div>
+        <div id="game-sub">A Gardener's Year · grow, water, harvest, sell</div>
+      </div>
+    </div>
+    <div id="wallet">
+      <span class="pill" id="pill-coins">🪙 <b id="coins">120</b> coins</span>
+      <span class="pill" id="pill-xp">⭐ Lv <b id="level">1</b> · <span id="xp">0</span>/100 XP</span>
+      <span class="pill" id="pill-harvest">🧺 Harvest <b id="harvest-count">0</b></span>
+    </div>
+    <div id="calendar-wrap">
+      <div id="season-label">🌸 Spring · Day 1 of 28</div>
+      <div id="calendar"></div>
+      <div id="weather-label">☀️ Sunny</div>
+    </div>
+  </header>
+
+  <main id="middle">
+    <aside id="tools">
+      <h2>Tools <span class="hint">1–6</span></h2>
+      <div id="tool-list"></div>
+      <h2>Selected seed</h2>
+      <div id="seed-card">
+        <div id="seed-emoji">🍅</div>
+        <div id="seed-name">Tomato</div>
+        <div id="seed-info">3 days · ☀️ Spring/Summer</div>
+        <div id="seed-stock">Seeds: <b id="seed-count">5</b></div>
+      </div>
+      <div id="tool-tip">Click a plot to plant. Water every day or crops stall.</div>
+      <button id="btn-sound" class="mini-btn">🔊 Sound: on</button>
+    </aside>
+
+    <section id="garden-wrap">
+      <div id="garden-head">
+        <span id="garden-name">🌿 Sunnybrook Beds</span>
+        <span id="garden-status">Soil is rich · 4 beds · 64 plots</span>
+        <span id="pest-alert"></span>
+      </div>
+      <canvas id="garden" width="740" height="560"></canvas>
+      <div id="garden-foot">
+        <span>🖱️ Click: use tool &nbsp;·&nbsp; <b>Space</b>: end day &nbsp;·&nbsp; <b>1–6</b>: tools &nbsp;·&nbsp; <b>B</b>: buy seeds &nbsp;·&nbsp; <b>M</b>: market</span>
+        <button id="btn-endday">🌙 End Day (Space)</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="panel-seeds">
+        <h2>🌰 Seed Pouch <span class="hint">click to select · B to buy</span></h2>
+        <div id="seed-list"></div>
+      </section>
+      <section class="panel" id="panel-market">
+        <h2>🏪 Market <span class="hint">prices change daily</span></h2>
+        <div id="market-list"></div>
+        <button id="btn-sell-all" class="action-btn">Sell all harvest 🧺</button>
+      </section>
+      <section class="panel" id="panel-missions">
+        <h2>📜 Missions</h2>
+        <div id="mission-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <span id="log">Welcome to Verdant Hollow! Plant your first seeds, water them, and watch them grow.</span>
+    <span id="year-label">Year 1 · 28-day year · 4 seasons</span>
+  </footer>
+</div>
+<div id="toast"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

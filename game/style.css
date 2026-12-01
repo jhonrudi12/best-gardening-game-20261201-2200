@@ -1,0 +1,142 @@
+/* Verdant Hollow — garden palette: deep soil browns, leaf greens, warm sun. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #2e4a2f;
+  background-image: radial-gradient(circle at 20% 10%, #3d6b3a 0, transparent 55%),
+    radial-gradient(circle at 85% 90%, #243d22 0, transparent 50%);
+  color: #2c2417;
+}
+#app { width: 1240px; margin: 0 auto; padding: 8px; }
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(#fff8e1, #ffecb3);
+  border: 3px solid #6d4c41; border-radius: 12px;
+  padding: 8px 14px;
+}
+#brand { display: flex; align-items: center; gap: 10px; min-width: 225px; }
+#brand-mark { font-size: 30px; }
+#game-title { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: #2e7d32; white-space: nowrap; }
+#game-sub { font-size: 11px; color: #795548; }
+#wallet { display: flex; gap: 8px; }
+.pill {
+  background: #fff; border: 2px solid #a1887f; border-radius: 20px;
+  padding: 5px 12px; font-size: 14px; white-space: nowrap;
+}
+.pill b { color: #e65100; }
+#calendar-wrap { margin-left: auto; text-align: right; }
+#season-label { font-weight: 800; font-size: 14px; color: #33691e; }
+#calendar { display: flex; gap: 2px; margin: 4px 0 2px; justify-content: flex-end; }
+.cal-day {
+  width: 16px; height: 16px; border-radius: 4px; font-size: 9px; line-height: 16px;
+  text-align: center; background: #e8f5e9; border: 1px solid #a5d6a7; color: #33691e;
+}
+.cal-day.today { background: #ff9800; color: #fff; font-weight: 900; outline: 2px solid #e65100; }
+.cal-day.past { background: #c8e6c9; color: #81c784; }
+.cal-day.summer { background: #fff3e0; border-color: #ffcc80; }
+.cal-day.autumn { background: #fbe9e7; border-color: #ffab91; }
+.cal-day.winter { background: #e3f2fd; border-color: #90caf9; }
+#weather-label { font-size: 12px; color: #5d4037; font-weight: 700; }
+
+#middle { display: flex; gap: 8px; margin-top: 8px; align-items: flex-start; }
+#tools {
+  width: 140px; flex: none; background: #fffde7; border: 3px solid #6d4c41;
+  border-radius: 12px; padding: 10px;
+}
+#tools h2, .panel h2 { font-size: 14px; color: #4e342e; margin-bottom: 8px; }
+.hint { font-size: 10px; color: #a1887f; font-weight: 400; }
+#tool-list { display: grid; gap: 6px; }
+.tool-btn {
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  background: #fff; border: 2px solid #bcaaa4; border-radius: 8px;
+  padding: 7px 8px; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.tool-btn .t-emoji { font-size: 20px; }
+.tool-btn .t-key { margin-left: auto; font-size: 10px; color: #a1887f; border: 1px solid #d7ccc8; border-radius: 4px; padding: 1px 4px; }
+.tool-btn.selected { border-color: #2e7d32; background: #e8f5e9; box-shadow: 0 0 0 2px #81c784; }
+.tool-btn:disabled { opacity: .45; cursor: default; }
+#seed-card {
+  margin-top: 8px; background: #f1f8e9; border: 2px dashed #7cb342; border-radius: 10px;
+  padding: 10px; text-align: center;
+}
+#seed-emoji { font-size: 34px; }
+#seed-name { font-weight: 900; font-size: 15px; }
+#seed-info { font-size: 11px; color: #558b2f; margin: 2px 0; }
+#seed-stock { font-size: 12px; }
+#tool-tip { font-size: 11px; color: #6d4c41; margin: 10px 0; line-height: 1.4; }
+.mini-btn { width: 100%; padding: 6px; border-radius: 8px; border: 2px solid #bcaaa4; background: #fff; cursor: pointer; font-family: inherit; }
+
+#garden-wrap {
+  flex: 1; background: #8d6e63; border: 3px solid #4e342e; border-radius: 12px;
+  padding: 8px; display: flex; flex-direction: column;
+}
+#garden-head {
+  display: flex; gap: 14px; align-items: center; color: #fff8e1;
+  font-size: 13px; padding: 2px 4px 8px;
+}
+#garden-name { font-weight: 900; font-size: 15px; }
+#pest-alert { margin-left: auto; font-weight: 800; color: #ffcc80; }
+#garden { display: block; width: 740px; height: 560px; border-radius: 8px; background: #7a9a5b; cursor: crosshair; }
+#garden-foot { display: flex; align-items: center; gap: 10px; padding-top: 8px; color: #ffecb3; font-size: 12px; }
+#btn-endday {
+  margin-left: auto; padding: 8px 16px; border-radius: 10px; border: 2px solid #ffcc80;
+  background: #5d4037; color: #ffe0b2; font-weight: 900; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+#btn-endday:hover { background: #4e342e; }
+
+#side { width: 288px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.panel {
+  background: #fffde7; border: 3px solid #6d4c41; border-radius: 12px; padding: 10px;
+}
+#seed-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.seed-item {
+  display: flex; align-items: center; gap: 5px; background: #fff; border: 2px solid #d7ccc8;
+  border-radius: 8px; padding: 4px 6px; cursor: pointer; font-size: 12px; min-width: 0;
+}
+.seed-item.selected { border-color: #2e7d32; background: #e8f5e9; }
+.seed-item .s-emoji { font-size: 18px; flex: none; }
+.seed-item .s-name { font-weight: 800; }
+.seed-item .s-meta { font-size: 10px; color: #795548; }
+.seed-item .s-buy {
+  margin-left: auto; flex: none;
+  font-size: 10px; border: 1px solid #a5d6a7; background: #e8f5e9; border-radius: 5px;
+  padding: 1px 5px; cursor: pointer;
+}
+#market-list { display: grid; gap: 3px; margin-bottom: 8px; }
+.market-row {
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  background: #fff; border: 1px solid #d7ccc8; border-radius: 6px; padding: 3px 7px;
+}
+.market-row .m-emoji { font-size: 16px; }
+.market-row .m-price { margin-left: auto; font-weight: 900; color: #2e7d32; }
+.market-row .m-held { color: #795548; }
+.market-row .m-trend { font-size: 11px; }
+.action-btn {
+  width: 100%; padding: 8px; border-radius: 9px; border: 2px solid #2e7d32;
+  background: #43a047; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+.action-btn:hover { background: #388e3c; }
+#mission-list { display: grid; gap: 6px; }
+.mission {
+  background: #fff; border: 2px solid #d7ccc8; border-left: 6px solid #ffb300;
+  border-radius: 8px; padding: 7px 9px; font-size: 12px;
+}
+.mission.done { border-left-color: #43a047; background: #e8f5e9; }
+.mission .m-title { font-weight: 900; }
+.mission .m-prog { float: right; font-weight: 900; color: #e65100; }
+.mission .m-reward { color: #558b2f; font-size: 11px; }
+.mission .m-kind { color: #a1887f; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+#bottombar {
+  display: flex; gap: 16px; align-items: center; margin-top: 8px;
+  background: #4e342e; color: #ffecb3; border-radius: 10px; padding: 8px 14px; font-size: 13px;
+}
+#year-label { margin-left: auto; font-size: 12px; color: #d7ccc8; }
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #33691e; color: #fff; padding: 10px 20px; border-radius: 24px;
+  font-weight: 800; font-size: 15px; opacity: 0; transition: opacity .3s; pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4); z-index: 10;
+}
+#toast.show { opacity: 1; }
